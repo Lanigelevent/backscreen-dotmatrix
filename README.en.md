@@ -103,7 +103,7 @@ The eight steps of a flip push: sample (accelerometer callback) → decide (z-ax
 | Keyhost component | A separate APK that must have been activated by the platform once; provides the approved API Key | The channel returns 401 |
 | System back-screen service | `BackScreenDisplayManager` (inside `system_server`) | Cannot wake or take over the back screen |
 
-The key only works while "that work package is installed and activated"; it is independent of this app's process, so a different package name and uid still pass authentication. The app **never creates, modifies or impersonates** keys. This repository ships no keyhost component and no API Key; bring your own work package.
+The key only works while "that work package is installed and activated"; it is independent of this app's process, so a different package name and uid still pass authentication. The app **never creates, modifies or impersonates** keys. Public distribution ships no keyhost component and no API Key; bring your own work package.
 
 ### 3.2 Three hard constraints
 
@@ -140,7 +140,7 @@ cmd //c "app\\build.cmd <versionName> <versionCode> full"
 Toolchain paths and signing parameters are configured at the top of `app/build.cmd` / `app/build.sh`. They are machine-specific; adjust them per the comments in the scripts when switching machines:
 
 - Requires `aapt2` / `d8` / `zipalign` / `apksigner` (build-tools 34.0.0), `android.jar` (android-34) and JDK 17;
-- Signing uses your own keystore; the passphrase is supplied through an environment variable (see the script comments). **Signing keys and passphrases never enter the repository**;
+- Signing uses your own keystore; how to supply the passphrase is documented in the script comments. Key material is never committed and the passphrase never enters the public repository;
 - The build writes `versionName` / `versionCode` back into `app/AndroidManifest.xml`; do not hand-edit the version fields.
 
 Version pinning and build-step ordering are documented in [Build Environment and Toolchain](docs/06-operations/BUILD-ENV.md).
@@ -299,7 +299,7 @@ powershell -File tools/docs-check.ps1
 ```
 
 - The test harness exits non-zero on failure and can serve directly as a CI gate;
-- Device-side read-only checks (push mode, freezer switch, wake locks, channel connectivity) rely on internal operations scripts that are not shipped in this repository;
+- Device-side read-only checks (push mode, freezer switch, wake locks, channel connectivity) require the actual device and are run by the matching operations scripts;
 - Gates verify structure only, not whether a sentence is true. **All gates green does not mean the docs are correct**; this boundary is codified as R-021 in the [Engineering Rules](docs/RULES.md).
 
 ### 10.3 Minimal change loop
@@ -381,9 +381,9 @@ All original code is **proprietary**, all rights reserved: this repository is pu
 
 ### 14.2 Third party
 
-- The only third-party component ever bundled in release APKs is the keyhost package (from the user's own Studio work); it is not distributed in this repository;
+- The only third-party component ever bundled in release APKs is the keyhost package (from the user's own Studio work); it is not distributed publicly;
 - The project itself pulls in no third-party libraries or AndroidX; `tools/testdeps/org.json.jar` is used only by the PC test harness and never enters the APK;
-- The keystore required for signing exists only on the build machine; it is never committed and its passphrase never appears in source.
+- The keystore required for signing exists only on the build machine; it is never committed and its passphrase never enters the public repository.
 
 ### 14.3 Versioning and artifacts
 

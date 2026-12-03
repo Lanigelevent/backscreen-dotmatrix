@@ -72,6 +72,8 @@ adb -s <serial> shell am start -n com.amoo.backscreen/.MainActivity
 
 ## 5. 判据入口
 
+> **公开镜像说明**：`tools/verify.ps1`、`deploy-check.cmd` 与设备侧判据属内部运维工具，不随公开仓提供；PC 测试台与 `tools/docs-check.ps1` 随仓库提供，可作为提交前判据。
+
 结构判据由 `tools/verify.ps1` 提供，分四组：
 
 | 组 | 检查内容 |
