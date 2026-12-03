@@ -1,13 +1,7 @@
-# 排障手册
+# 背屏点阵工坊 · 排障手册
 
-> **创建日期**：2026-11-06
-> **当前状态**：维护中
-> **权威范围**：已知故障的现象、根因、定位步骤、修复位置、预防判据、失败方案记录
-> **不是权威**：机制原理见 `docs/02-architecture/SYSTEM.md`；决策理由见 `docs/03-decisions/DECISIONS.md`；命令清单见 `docs/06-operations/README.md`
-> **所有者**：工程保障团队
-> **复核期限**：2027-05-06（每 180 天复核；新增条目即时追加）
-> **主导模式**：操作指南
-> **上次复核**：2026-11-06
+> 权威范围：已知故障的现象、根因、定位步骤、修复位置、预防判据、失败方案记录。
+> 不是权威：机制原理见 `ARCHITECTURE.md`；命令与风险见 `OPERATIONS.md`。
 
 ## 0. 唯一硬判据
 
@@ -37,7 +31,7 @@ adb -s <serial> shell "grep 'push len=' /sdcard/Android/data/com.amoo.backscreen
 
 **方案与位置**：`FrameService` 事件模式下持 `PARTIAL_WAKE_LOCK` 使 CPU 不进入 suspend；同时注册距离感应器作为唤醒补丁（放桌上翻面会使其由 far 变 near）。
 
-**预防机制**：`docs/06-operations/README.md` 的判据含两项——全局冻结开关必须为 `disabled`，事件模式必须持有 `dotmatrix:awake`；`deploy.cmd` 会无条件关闭前者。
+**预防机制**：`OPERATIONS.md` 的判据含两项——全局冻结开关必须为 `disabled`，事件模式必须持有 `dotmatrix:awake`；`deploy.cmd` 会无条件关闭前者。
 
 **验证方式**：翻面后日志应出现 `face -> BACK_UP (z=-9.x, lag=NNNms)`，其中 `lag` 应小于 250 毫秒。
 
@@ -81,7 +75,7 @@ adb -s <serial> shell "grep 'push len=' /sdcard/Android/data/com.amoo.backscreen
 
 **方案与位置**：部署顺序固化为「装 APK → 授权 → 设全局开关 → 启动」，见 `deploy.cmd`。手工安装时同样按此顺序。
 
-**预防机制**：`deploy.cmd` 的步骤编号中把授权放在安装之后；`docs/06-operations/README.md` 的命令清单标注该顺序为强制。
+**预防机制**：`deploy.cmd` 把授权放在安装之后；`OPERATIONS.md` 的命令清单标注该顺序为强制。
 
 **验证方式**：安装后立即执行 `cmd appops get`，应返回 `allow`。
 
@@ -155,12 +149,8 @@ adb -s <serial> shell "grep 'push len=' /sdcard/Android/data/com.amoo.backscreen
 
 **预防机制**：验收清单中明确写「必须实翻确认」，不得仅凭日志宣称显示正确。
 
-**验证方式**：—
+**验证方式**：—（无软件验证路径）
 
-## 相关文档
+## 10. 文档结构变更提示（本轮合并）
 
-| 文档 | 关系 |
-|---|---|
-| `docs/02-architecture/SYSTEM.md` | 本篇各根因的机制背景 |
-| `docs/03-decisions/DECISIONS.md` | 修复方案的取舍依据 |
-| `docs/06-operations/README.md` | 诊断命令与判据入口 |
+原 `05-troubleshooting/README.md` 的 9 类故障全部保留（含定位命令、失败方案、未根治说明）；仅删除元信息块与「相关文档」表。

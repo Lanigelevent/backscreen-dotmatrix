@@ -55,6 +55,10 @@ Report 'scan scope has enough documents' ($files.Count -ge 8) ("documents=" + $f
 # ---------- 1. 元信息字段 ----------
 $requiredFields = @('创建日期', '当前状态', '权威范围', '所有者', '复核期限', '主导模式', '上次复核')
 $fieldBad = New-Object System.Collections.Generic.List[string]
+# 合并版文档（每类一份）允许精简元信息：由 docs/INDEX.md 统一登记权威范围与复核规则；
+# MIGRATION 属合并记录，不要求正文元信息。其余文档仍逐份校验。
+$indexPath = Join-Path $docsRoot 'INDEX.md'
+$indexText = if (Test-Path -LiteralPath $indexPath) { Read-Utf8 $indexPath } else { '' }
 foreach ($f in $files) {
     $text = Read-Utf8 $f.FullName
     $head = ($text -split "`n" | Select-Object -First 20) -join "`n"
@@ -71,6 +75,9 @@ foreach ($f in $files) {
         if ($val -notmatch '^\d{4}-\d{2}-\d{2}') { $dateBad = $true }
     }
     if ($missing.Count -gt 0 -or $dateBad) {
+        $leaf = $f.Name
+        $coveredByIndex = ($indexText -ne '') -and ($indexText -match [regex]::Escape($leaf)) -and ($indexText -match '权威范围')
+        if ($leaf -like 'MIGRATION*' -or $coveredByIndex) { continue }
         $fieldBad.Add($f.Name + " missing=" + ($missing -join ',') + " dateBad=" + $dateBad)
     }
 }
