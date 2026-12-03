@@ -1,0 +1,73 @@
+name: Bug report
+description: 报告一个可复现的缺陷 / Report a reproducible bug
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告缺陷。提交前请先确认：
+        - 已阅读 [排障手册](https://github.com/Lanigelevent/backscreen-dotmatrix/blob/main/docs/05-troubleshooting/README.md)；
+        - 日志与截图中不含任何个人信息、序列号或凭据。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 一句话说明发生了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序列出最小复现步骤。
+      placeholder: |
+        1. 打开应用 …
+        2. 翻到背面 …
+        3. 观察 …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: 应用版本
+      description: 取自 设置页/更多菜单，或 `dumpsys package com.amoo.backscreen` 的 versionName。
+      placeholder: "例如 9.76 (166)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      placeholder: "STEPX Neo / Step AOS / Android 16 (API 36)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段（可选）
+      description: |
+        `push.log` 中的相关行（请先删除序列号、账户等个人信息）：
+        `adb shell "grep 'push len=' /sdcard/Android/data/com.amoo.backscreen/files/push.log | tail -20"`
+      render: text
+  - type: checklists
+    attributes:
+      label: 确认清单
+      options:
+        - label: 我已确认日志与截图不含个人信息、序列号或凭据
+          required: true
+        - label: 我已阅读排障手册中对应的条目
+          required: true

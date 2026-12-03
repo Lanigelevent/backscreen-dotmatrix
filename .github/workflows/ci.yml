@@ -1,0 +1,62 @@
+name: CI
+
+# 平台分流：本文件随公开镜像发布，只服务 GitHub（公开仓默认分支 main）。
+# 内部仓另有 CI 工作流监听 master，两边互不误触发。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 最小权限：CI 只读仓库内容
+permissions:
+  contents: read
+
+# 同一分支的旧任务自动取消，避免重复 push 踩踏
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: java-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile PC test harness
+        run: |
+          mkdir -p tests/build
+          javac -encoding UTF-8 --add-modules jdk.httpserver \
+            -cp tools/testdeps/org.json.jar \
+            -d tests/build \
+            app/src/com/amoo/backscreen/McpClient.java \
+            app/src/com/amoo/backscreen/TetrisGame.java \
+            app/src/com/amoo/backscreen/M.java \
+            app/src/com/amoo/backscreen/Engine.java \
+            app/src/com/amoo/backscreen/GameInput.java \
+            tests/src/com/amoo/backscreen/MockMcpServer.java \
+            tests/src/com/amoo/backscreen/McpClientTest.java \
+            tests/src/com/amoo/backscreen/TGTests.java \
+            tests/src/com/amoo/backscreen/GameInputTest.java
+
+      - name: Run test suites
+        run: |
+          for t in TGTests GameInputTest McpClientTest; do
+            echo "=== $t ==="
+            java --add-modules jdk.httpserver \
+              -cp "tests/build:tools/testdeps/org.json.jar" \
+              com.amoo.backscreen.$t
+          done
+
+      - name: Docs structure gate
+        shell: pwsh
+        run: ./tools/docs-check.ps1 -Quiet

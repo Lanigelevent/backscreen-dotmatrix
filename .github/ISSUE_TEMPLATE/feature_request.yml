@@ -1,0 +1,34 @@
+name: Feature request
+description: 提出一个功能建议 / Suggest a feature
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        功能建议请说明**使用场景**与**期望行为**，而不是只给结论。
+        请先确认[项目概述](https://github.com/Lanigelevent/backscreen-dotmatrix/blob/main/docs/01-overview/README.md)中的边界：本项目只服务这一台设备的这一块背屏，不做通用点阵屏工具。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 当前的痛点、场景与频率。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的方案
+      description: 你希望应用如何表现；如果有替代方案，也请一并说明。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案与取舍
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 截图、参考实现、相关文档链接等。
