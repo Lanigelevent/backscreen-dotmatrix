@@ -61,12 +61,12 @@ public final class Prefs {
     // 通道
     /** 系统为「钥匙」作品容器（本人发布）签发的 API key。该 key 的生效条件是这个作品包处于已安装并激活状态，
      *  与调用方进程无关 —— 实测已装包时本应用（不同包名、不同 uid）可直连 8765 通过鉴权。 */
-        // Public mirror: the platform-issued key is intentionally not included.
+    // Public mirror: the platform-issued key is intentionally not included.
     // Enter your own key via More menu -> API channel, or rebuild with your own key.
     public static final String DEF_KEY =
             "";
     /** 旧钥匙组件（背屏工坊 0.13.0）的 key：升级安装时用于把存量设置迁移到新 key。 */
-        public static final String LEGACY_KEY =
+    public static final String LEGACY_KEY =
             "";
     public String mcpKey = DEF_KEY;
     public String mcpEndpoint = McpClient.DEF_ENDPOINT;
