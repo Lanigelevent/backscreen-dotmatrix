@@ -61,7 +61,6 @@ adb -s <serial> shell am start -n com.amoo.backscreen/.MainActivity
 |---|---|---|
 | `cmd //c "app\\build.cmd <ver> <code> full"` | 构建分发版 APK | 只读源码、写产物；会改写 `AndroidManifest.xml` 的版本号 |
 | `cmd //c "tests\\run-tests.cmd"` | 跑 PC 测试台 | 只读 |
-| `powershell -File tools/verify.ps1 -Mode all` | 跑结构判据（含设备侧只读检查） | 只读；设备未连接时设备段会判红 |
 | `powershell -File tools/gen-hashes.ps1` | 重生成 `SHA256SUMS.txt` | 覆盖写校验清单 |
 | `adb install -r <apk>` | 覆盖安装 | **有副作用**：重置 appops，必须重新授权 |
 | `cmd //c "deploy.cmd <apk路径>"` | 白名单 → 钥匙 → 通道自检 → 安装 → 授权 → 关全局冻结 → 启动 | **有副作用**：重装两个应用、重置并重授 appops、改全局冻结开关 |
@@ -72,18 +71,14 @@ adb -s <serial> shell am start -n com.amoo.backscreen/.MainActivity
 
 ## 5. 判据入口
 
-> **公开镜像说明**：`tools/verify.ps1`、`deploy-check.cmd` 与设备侧判据属内部运维工具，不随公开仓提供；PC 测试台与 `tools/docs-check.ps1` 随仓库提供，可作为提交前判据。
+公开镜像随仓库提供两组提交前判据：
 
-结构判据由 `tools/verify.ps1` 提供，分四组：
+| 判据 | 命令 | 检查内容 |
+|---|---|---|
+| PC 测试台 | `cmd //c "tests\run-tests.cmd"` | 渲染、协议解析、输入与规则逻辑；失败以非零退出码结束 |
+| 文档结构 | `powershell -File tools/docs-check.ps1` | 链接存在、标题层级、元信息字段、链接文字、类目录登记、表格列数 |
 
-| 组 | 检查内容 |
-|---|---|
-| hashes | 校验清单无 BOM、条目无缺失、无内容不匹配、无绝对路径 |
-| key | 内嵌钥匙包的 apiKey 与源码常量一致、applicationId 与包名常量一致、无旧包名残留、协议版本与版本号一致 |
-| docs | 文档结构（链接存在、目录与标题一致、元信息字段、链接文字无泛化词、无标题跳级）、版本登记 |
-| deploy | 设备侧只读检查（应用版本、推送模式、全局冻结开关、唤醒锁状态、通道连通性、传感器已注册） |
-
-设备未连接时可只跑前三组：`-Mode hashes`、`-Mode key`、`-Mode docs`。
+设备侧只读检查（推送模式、全局冻结开关、唤醒锁状态、通道连通性）与钥匙一致性检查需要连接样机与本地钥匙组件，由维护者本地执行，不随公开仓提供，也不在 CI 中运行。
 
 > **判据边界**：判据只验文本属性（链接、结构、字段、期限），**不验句子是否为真**。一句通顺但描述着已删除内容的话可以全绿。
 

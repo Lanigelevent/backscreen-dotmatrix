@@ -1,9 +1,12 @@
 name: CI
 
+# 平台分流：本文件随公开镜像发布，只服务 GitHub（公开仓默认分支 main）。
+# 内部仓另有 CI 工作流监听 master，两边互不误触发。
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
+    branches: [main]
 
 # 最小权限：CI 只读仓库内容
 permissions:

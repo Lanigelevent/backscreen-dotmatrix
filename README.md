@@ -1,7 +1,7 @@
 # 背屏点阵工坊
 
 [![CI](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Proprietary-red)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84)
 
 [简体中文](README.md) | [English](README.en.md)
@@ -123,7 +123,7 @@
 | 设备侧前提 | 安装白名单、`SYSTEM_ALERT_WINDOW=allow`、`cached_apps_freezer=disabled` |
 | 构建机 | Windows（主链路）或 Linux（历史脚本）；JDK 17 + Android SDK build-tools 34 + android-34 平台包 |
 | 钥匙组件 | 你自己的 Studio 作品包（本仓库不附带） |
-| 许可 | 专有自用项目，未开放使用、修改、分发授权（见[许可与第三方](#14-许可与第三方)） |
+| 许可 | Apache License 2.0（见[许可与第三方](#14-许可与第三方)） |
 
 ## 5. 构建
 
@@ -371,13 +371,13 @@ powershell -File tools/docs-check.ps1
 - 参与本项目即表示同意遵守[行为准则](CODE_OF_CONDUCT.md)；
 - 安全问题请按[安全政策](SECURITY.md)私下报告，不要在公开 issue 中披露细节。
 
-本项目是单人维护的自用项目：欢迎 issue 与可复现的缺陷报告；外部 PR 会被审阅，但不承诺合并（许可证为专有许可，见下节）。
+本项目是单人维护的自用项目：欢迎 issue 与可复现的缺陷报告；外部 PR 会被审阅，但不承诺合并（贡献按 Apache-2.0 许可接收，见下节）。
 
 ## 14. 许可与第三方
 
 ### 14.1 许可
 
-自有代码为**专有许可**，保留所有权利：本仓库仅出于展示与参考目的公开，未开放使用、修改、分发授权。全文见 [LICENSE](LICENSE)。
+自有代码采用 **Apache License 2.0**：允许在保留版权与许可声明的前提下使用、修改与分发。Copyright 2026 Lanigelevent。全文见 [LICENSE](LICENSE)。
 
 ### 14.2 第三方
 

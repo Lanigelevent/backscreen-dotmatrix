@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢关注本项目。这是一个**单人维护的专有许可项目**（见 [LICENSE](LICENSE)），接受贡献的方式与开源项目不同，请先读本页再动手。
+感谢关注本项目。这是一个**单人维护、Apache-2.0 许可的项目**（见 [LICENSE](LICENSE)），接受贡献的方式与大型开源项目不同，请先读本页再动手。
 
 ## 可以做什么
 
@@ -37,4 +37,4 @@
 
 ## English
 
-This is a single-maintainer, proprietary-licensed project (see [LICENSE](LICENSE)). Bugs and suggestions are welcome via GitHub Issues. External PRs are reviewed but not guaranteed to be merged. Before submitting, run the PC test harness (`tests/run-tests.cmd`) and the docs gate (`tools/docs-check.ps1`), follow the numbered rules in [Engineering Rules](docs/RULES.md), and include on-device evidence for anything that touches the push path. By submitting a PR you agree that your contribution may be used under the project license.
+This is a single-maintainer project licensed under Apache-2.0 (see [LICENSE](LICENSE)). Bugs and suggestions are welcome via GitHub Issues. External PRs are reviewed but not guaranteed to be merged. Before submitting, run the PC test harness (`tests/run-tests.cmd`) and the docs gate (`tools/docs-check.ps1`), follow the numbered rules in [Engineering Rules](docs/RULES.md), and include on-device evidence for anything that touches the push path. By submitting a PR you agree that your contribution may be used under the project license.

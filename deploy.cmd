@@ -117,7 +117,7 @@ ping -n 2 127.0.0.1 >nul
 ping -n 3 127.0.0.1 >nul
 "%ADB%" shell "tail -2 /sdcard/Android/data/com.amoo.backscreen/files/push.log"
 
-echo === [8/8] final state (use deploy-check.cmd for strict assertions)
+echo === [8/8] final state (read the values below back manually)
 "%ADB%" shell cmd appops get com.amoo.backscreen SYSTEM_ALERT_WINDOW
 "%ADB%" shell settings get global cached_apps_freezer
 "%ADB%" shell "grep 'push len=' /sdcard/Android/data/com.amoo.backscreen/files/push.log | tail -1"

@@ -1,7 +1,7 @@
 # Backscreen DotMatrix
 
 [![CI](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Proprietary-red)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84)
 
 [简体中文](README.md) | [English](README.en.md)
@@ -123,7 +123,7 @@ The key only works while "that work package is installed and activated"; it is i
 | Device prerequisites | Install whitelist, `SYSTEM_ALERT_WINDOW=allow`, `cached_apps_freezer=disabled` |
 | Build machine | Windows (primary path) or Linux (legacy script); JDK 17 + Android SDK build-tools 34 + android-34 platform |
 | Keyhost | Your own Studio work package (not bundled here) |
-| License | Proprietary personal project; no permission to use, modify or distribute (see [License & Third Party](#14-license--third-party)) |
+| License | Apache License 2.0 (see [License & Third Party](#14-license--third-party)) |
 
 ## 5. Building
 
@@ -371,13 +371,13 @@ Three layers, ordered by how often you need them. The document tree and superses
 - Participation implies agreement with the [Code of Conduct](CODE_OF_CONDUCT.md);
 - Report security issues privately per the [Security Policy](SECURITY.md); do not disclose details in public issues.
 
-This is a single-maintainer personal project: issues and reproducible bug reports are welcome; external PRs will be reviewed but are not guaranteed to be merged (the license is proprietary, see the next section).
+This is a single-maintainer personal project: issues and reproducible bug reports are welcome; external PRs will be reviewed but are not guaranteed to be merged (contributions are accepted under Apache-2.0, see the next section).
 
 ## 14. License & Third Party
 
 ### 14.1 License
 
-All original code is **proprietary**, all rights reserved: this repository is public for viewing and reference only, with no permission to use, modify or distribute. Full text in [LICENSE](LICENSE).
+All original code is licensed under the **Apache License 2.0**: you may use, modify and distribute it as long as the copyright and license notices are preserved. Copyright 2026 Lanigelevent. Full text in [LICENSE](LICENSE).
 
 ### 14.2 Third party
 

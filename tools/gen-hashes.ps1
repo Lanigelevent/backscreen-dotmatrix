@@ -4,7 +4,7 @@
 #   - no source / docs / keystore / build intermediates mixed in
 #   - no UTF-8 BOM (PowerShell 5.1 Set-Content -Encoding UTF8 writes one)
 #   - regenerate on every artifact change; a stale list is worse than none
-# Verify with: powershell -File tools\verify.ps1 -Mode hashes
+# Verify entries with any SHA-256 tool (for example Get-FileHash).
 $root = Split-Path -Parent $PSScriptRoot
 $files = @(Get-ChildItem $root -File | Where-Object {
     $_.Name -like 'dotmatrix-native-*-full.apk'

@@ -67,8 +67,8 @@
 # 重生成校验清单（覆盖写 SHA256SUMS.txt）
 powershell -File tools/gen-hashes.ps1
 
-# 校验
-powershell -File tools/verify.ps1 -Mode hashes
+# 校验（示例：逐文件比对）
+certutil -hashfile dotmatrix-native-<ver>-full.apk SHA256
 ```
 
 清单只登记发布产物（`dotmatrix-native-*.apk`）与钥匙包，不登记源码——源码变动不需要重生成清单。

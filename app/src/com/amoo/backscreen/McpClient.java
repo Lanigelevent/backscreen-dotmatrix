@@ -133,7 +133,7 @@ public final class McpClient {
             p.put("capabilities", new JSONObject());
             JSONObject info = new JSONObject();
             // 更名后客户端标识同步为 backscreen-native；version 必须与 AndroidManifest
-            // 的 versionName 一致（tools/verify.ps1 有门禁，不一致即 FAIL）。
+            // 的 versionName 一致（提交门禁会校验，不一致即 FAIL）。
             info.put("name", "backscreen-native");
             info.put("version", "9.76");
             p.put("clientInfo", info);

@@ -11,6 +11,11 @@ if "%VC%"=="" set VC=97
 set MODE=%3
 if "%MODE%"=="" set MODE=full
 
+rem Signing passphrase is never stored in the repository. Export it before building:
+rem   set KS_PASS=your-passphrase
+if not defined KS_PASS echo FAIL: KS_PASS not set. Run: set KS_PASS=your-passphrase
+if not defined KS_PASS goto :err
+
 rem ==== toolchain paths (edit as needed) ====
 rem Build machine setup: provide your own Android SDK 34 and JDK 17.
 rem Either set ANDROID_HOME / JAVA_HOME in the environment, or edit the default below.
@@ -55,8 +60,6 @@ rem 7) sign and verify
 echo [step7] sign
 set OUT=..\dotmatrix-native-%VN%.apk
 if /i "%MODE%"=="full" set OUT=..\dotmatrix-native-%VN%-full.apk
-rem Signing: use your own keystore (default app\release.keystore, or set KS_FILE)
-rem and export the passphrase first:  set KS_PASS=your-passphrase
 if not defined KS_FILE set "KS_FILE=release.keystore"
 if not defined KS_ALIAS set "KS_ALIAS=release"
 call "%BT%\apksigner.bat" sign --ks "%KS_FILE%" --ks-pass env:KS_PASS --key-pass env:KS_PASS --ks-key-alias "%KS_ALIAS%" --out "%OUT%" out\a.apk || goto :err

@@ -23,29 +23,21 @@ javac -encoding UTF-8 --add-modules jdk.httpserver -cp "%JSON%" -d "%OUT%" ^
   %ROOT%\app\src\com\amoo\backscreen\GameInput.java ^
   %ROOT%\tests\src\com\amoo\backscreen\TGTests.java ^
   %ROOT%\tests\src\com\amoo\backscreen\GameInputTest.java
-if errorlevel 1 (
-  echo COMPILE FAILED
-  exit /b 1
-)
+if errorlevel 1 echo COMPILE FAILED
+if errorlevel 1 exit /b 1
 
 set "CP=%OUT%;%JSON%"
 echo === TGTests ===
 java --add-modules jdk.httpserver -cp "%CP%" com.amoo.backscreen.TGTests
-if errorlevel 1 (
-  echo TGTests FAILED
-  exit /b 1
-)
+if errorlevel 1 echo TGTests FAILED
+if errorlevel 1 exit /b 1
 echo === GameInputTest ===
 java --add-modules jdk.httpserver -cp "%CP%" com.amoo.backscreen.GameInputTest
-if errorlevel 1 (
-  echo GameInputTest FAILED
-  exit /b 1
-)
+if errorlevel 1 echo GameInputTest FAILED
+if errorlevel 1 exit /b 1
 echo === McpClientTest ===
 java --add-modules jdk.httpserver -cp "%CP%" com.amoo.backscreen.McpClientTest
-if errorlevel 1 (
-  echo McpClientTest FAILED
-  exit /b 1
-)
+if errorlevel 1 echo McpClientTest FAILED
+if errorlevel 1 exit /b 1
 echo === ALL PASSED ===
 endlocal

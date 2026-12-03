@@ -6,6 +6,8 @@ VN="${1:-4.0}"
 VC="${2:-40}"
 BT=/opt/android-sdk/build-tools/34.0.0
 PLAT=/opt/android-sdk/platforms/android-34/android.jar
+# Signing passphrase is never stored in the repository: export KS_PASS before building.
+: "${KS_PASS:?KS_PASS is not set - export KS_PASS=your-passphrase}"
 cd "$(dirname "$0")"
 
 sed -i "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VC\"/; s/android:versionName=\"[0-9.]*\"/android:versionName=\"$VN\"/" AndroidManifest.xml
@@ -42,8 +44,6 @@ if os.path.isdir('assets'):
 PYASSET
 
 $BT/zipalign -f -p 4 out/u.apk out/a.apk
-# Signing: use your own keystore (default app/release.keystore, or set KS_FILE)
-# and export the passphrase first:  export KS_PASS=your-passphrase
 KS_FILE="${KS_FILE:-release.keystore}"
 KS_ALIAS="${KS_ALIAS:-release}"
 $BT/apksigner sign --ks "$KS_FILE" --ks-pass env:KS_PASS --key-pass env:KS_PASS \
