@@ -1,0 +1,19 @@
+# Build intermediates (generated, not source)
+app/build/
+app/out/
+tests/build/
+tests/out/
+
+# Generated release artifacts (apks + v2 signatures)
+dist/
+dotmatrix-native-*.apk
+dotmatrix-native-*.apk.idsig
+
+# Signing keystore (secret - keep local only, never commit)
+*.keystore
+
+# OS / editor cruft
+desktop.ini
+Thumbs.db
+*.tmp
+__pycache__/

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞（私密报告）
+    url: https://github.com/Lanigelevent/backscreen-dotmatrix/security/advisories/new
+    about: 请勿在公开 issue 中披露安全漏洞，按 SECURITY.md 走私密通道。
+  - name: 排障手册
+    url: https://github.com/Lanigelevent/backscreen-dotmatrix/blob/main/docs/05-troubleshooting/README.md
+    about: 翻面无反应、时间停滞、推送失败等问题请先对照排障手册。
