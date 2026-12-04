@@ -1,16 +1,29 @@
 # 背屏点阵工坊
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![CI](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84)
-
-[简体中文](README.md) | [English](README.en.md)
 
 ## 项目简介
 
 STEPX Neo 背屏（17×23 MiniLED，391 格）的原生 Android 应用。翻到背面即显示当前时间与电量；也可以推送素材、图片、文字、手绘、动效与通知提醒。独立 APK，不依赖作品容器运行时，不引入任何第三方库。
 
 它只服务于这一台设备的这一块背屏：不做通用点阵屏工具，不做多机型适配，不绕过平台鉴权。原始形态是跑在 Step Studio 作品容器里的点阵工具，原生重写解决了容器生命周期不可控、界面受平台页面约束、依赖平台 SDK 三处问题，同时保留原工具的版式参数与素材语义（模板 `c1`/`c2`/`c6`/`c7`、亮度分级、夜间降亮），把「什么时候推、推什么、推给哪块屏」全部收进应用自己手里。
+
+## 目录
+
+- [项目简介](#项目简介)
+- [适用场景](#适用场景)
+- [核心功能](#核心功能)
+- [安装与运行](#安装与运行)
+- [配置说明](#配置说明)
+- [使用示例](#使用示例)
+- [目录结构](#目录结构)
+- [测试](#测试)
+- [贡献指南](#贡献指南)
+- [许可证](#许可证)
 
 ## 适用场景
 
