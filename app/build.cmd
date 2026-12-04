@@ -22,6 +22,7 @@ rem Either set ANDROID_HOME / JAVA_HOME in the environment, or edit the default 
 if not defined ANDROID_HOME set "ANDROID_HOME=%USERPROFILE%\AppData\Local\Android\Sdk"
 set "BT=%ANDROID_HOME%\build-tools\34.0.0"
 set "PLAT=%ANDROID_HOME%\platforms\android-34\android.jar"
+if not defined JAVA_HOME set "JAVA_HOME=%USERPROFILE%\AppData\Local\Programs\Eclipse Adoptium\jdk-17"
 set "PATH=%JAVA_HOME%\bin;%PATH%"
 cd /d %~dp0
 
