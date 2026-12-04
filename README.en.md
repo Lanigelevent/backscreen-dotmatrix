@@ -1,16 +1,29 @@
 # Backscreen DotMatrix
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![CI](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84)
-
-[简体中文](README.md) | [English](README.en.md)
 
 ## Project Overview
 
 A native Android app for the back screen of the STEPX Neo (a 17×23 MiniLED panel, 391 cells). Flip the phone face-down and the back screen shows the current time and battery level; it can also display artwork, photos, text, hand-drawn doodles, animations and notification reminders. A standalone APK that does not depend on the Studio container runtime and introduces no third-party libraries.
 
 It serves this one back screen on this one device only: it is not a generic dot-matrix tool, it does not target other device models, and it never bypasses platform authentication. The project started as a dot-matrix tool running inside a Step Studio container; the native rewrite removes three blockers (uncontrollable container lifecycle, page layout constrained by the platform, platform SDK dependency) while keeping the original layout parameters and asset semantics (templates `c1`/`c2`/`c6`/`c7`, brightness levels, night dimming), and moves "when to push, what to push, which screen to push to" entirely into the app.
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Use Cases](#use-cases)
+- [Core Features](#core-features)
+- [Installation & Usage](#installation--usage)
+- [Configuration](#configuration)
+- [Usage Examples](#usage-examples)
+- [Repository Layout](#repository-layout)
+- [Testing](#testing)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Use Cases
 
