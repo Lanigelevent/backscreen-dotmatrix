@@ -63,6 +63,16 @@ set OUT=..\dotmatrix-native-%VN%.apk
 if /i "%MODE%"=="full" set OUT=..\dotmatrix-native-%VN%-full.apk
 if not defined KS_FILE set "KS_FILE=release.keystore"
 if not defined KS_ALIAS set "KS_ALIAS=release"
+if not exist "%KS_FILE%" (
+  echo [info] %KS_FILE% not found: falling back to Android debug keystore
+  if not exist "%USERPROFILE%\.android\debug.keystore" (
+    if not exist "%USERPROFILE%\.android" mkdir "%USERPROFILE%\.android"
+    keytool -genkeypair -keystore "%USERPROFILE%\.android\debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" || goto :err
+  )
+  set "KS_FILE=%USERPROFILE%\.android\debug.keystore"
+  set "KS_ALIAS=androiddebugkey"
+  set "KS_PASS=android"
+)
 call "%BT%\apksigner.bat" sign --ks "%KS_FILE%" --ks-pass env:KS_PASS --key-pass env:KS_PASS --ks-key-alias "%KS_ALIAS%" --out "%OUT%" out\a.apk || goto :err
 call "%BT%\apksigner.bat" verify "%OUT%" || goto :err
 echo.
