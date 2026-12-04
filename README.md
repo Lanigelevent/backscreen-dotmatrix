@@ -1,10 +1,10 @@
 # 背屏点阵工坊
 
-[简体中文](README.md) | [English](README.en.md)
-
 [![CI](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Lanigelevent/backscreen-dotmatrix/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84)
+
+[简体中文](README.md) | [English](README.en.md)
 
 ## 项目简介
 
