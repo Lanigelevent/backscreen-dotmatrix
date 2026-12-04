@@ -112,7 +112,7 @@ cmd //c "app\\build.cmd <versionName> <versionCode> full"
 ./app/build.sh <versionName> <versionCode>
 ```
 
-工具链路径与签名参数在 `app/build.cmd` / `app/build.sh` 顶部配置。需要 `aapt2` / `d8` / `zipalign` / `apksigner`（build-tools 34.0.0）与 `android.jar`（android-34）、JDK 17；**未提供 `release.keystore` 时自动生成/使用 Android debug keystore**（可直接构建安装试用）；正式分发请用你自己的 keystore，密钥材料不入库。构建会把 `versionName` / `versionCode` 写回 `app/AndroidManifest.xml`，不要手改版本字段。工具链版本锁定与步骤顺序见[构建环境与工具链](docs/OPERATIONS.md)。
+工具链路径与签名参数在 `app/build.cmd` / `app/build.sh` 顶部配置。需要 `aapt2` / `d8` / `zipalign` / `apksigner`（build-tools 34.0.0）与 `android.jar`（android-34）、JDK 17；签名使用你自己的 keystore，密钥材料不入库。构建会把 `versionName` / `versionCode` 写回 `app/AndroidManifest.xml`，不要手改版本字段。工具链版本锁定与步骤顺序见[构建环境与工具链](docs/OPERATIONS.md)。
 
 ### 安装与部署
 
