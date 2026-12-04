@@ -18,6 +18,8 @@ rem ============================================================
 setlocal enabledelayedexpansion
 set ROOT=%~dp0
 set ADB=%2
+if "%ADB%"=="" if defined ANDROID_HOME set ADB=%ANDROID_HOME%\platform-tools\adb.exe
+if "%ADB%"=="" if not defined ANDROID_HOME set ADB=adb
 if not exist "%ADB%" set ADB=adb
 set KH=%ROOT%app\assets\keyhost.apk
 set APP=%1
